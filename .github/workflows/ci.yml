@@ -1,0 +1,59 @@
+# ch3c-T6: pipeline that runs on every push to main and on every pull request into main.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore dependencies
+        run: dotnet restore
+
+      - name: Build
+        run: dotnet build --no-restore -c Release
+
+      - name: Test with coverage
+        run: dotnet test --no-build -c Release --collect:"XPlat Code Coverage"
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t eduhub-api:${{ github.sha }} .
+
+  api-test:
+    runs-on: ubuntu-latest
+    needs: docker
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Start stack with Docker Compose
+        env:
+          DB_PASSWORD: ci-test-password
+        run: docker compose up -d --build --wait
+
+      - name: Check /health
+        run: curl -sf http://localhost:5082/health | grep -q Healthy
+
+      - name: Run Postman collection with Newman
+        run: npx -y newman run postman/eduhub.postman_collection.json -e postman/eduhub.postman_environment.json
+
+      - name: Tear down Docker Compose
+        if: always()
+        env:
+          DB_PASSWORD: ci-test-password
+        run: docker compose down -v

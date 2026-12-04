@@ -1,0 +1,16 @@
+**/bin/
+**/obj/
+logs/
+**/logs/
+TestResults/
+tests/
+postman/
+scripts/
+.git/
+.github/
+.env
+.env.*
+*.md
+.vs/
+.vscode/
+.idea/

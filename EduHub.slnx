@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EduHub.Api/EduHub.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EduHub.Api.Tests/EduHub.Api.Tests.csproj" />
+  </Folder>
+</Solution>
