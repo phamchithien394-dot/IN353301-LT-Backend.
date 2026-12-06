@@ -1,0 +1,39 @@
+# PostgreSQL and Redis for students who do not have them installed.
+# Usage: docker compose up -d   (data lives in the named volume eduhub_ch03b_data; Redis keeps nothing on disk)
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: eduhub_ch03b
+    ports:
+      - "5433:5432"
+    volumes:
+      - eduhub_ch03b_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d eduhub_ch03b"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Challenge ch3b-T7(b) only (not part of the required tasks, not started by default and not tested by the lecturer's
+  # smoke script): uncomment to get a RabbitMQ broker. Management UI: http://localhost:15672 (guest / guest).
+  # rabbitmq:
+  #   image: rabbitmq:4-management
+  #   ports:
+  #     - "5672:5672"
+  #     - "15672:15672"
+
+volumes:
+  eduhub_ch03b_data:
