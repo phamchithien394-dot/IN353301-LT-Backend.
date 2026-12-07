@@ -1,0 +1,26 @@
+# Keep the build context small and free of secrets (bt04-1.1).
+# Build output of every project (src/, worker/, ...)
+**/bin/
+**/obj/
+# VCS, IDE and OS files
+.git
+.gitignore
+.vs/
+.idea/
+.vscode/
+**/*.user
+**/.DS_Store
+__MACOSX/
+# Secrets: never copy them into an image
+.env
+**/appsettings.Local.json
+# Not needed to build the images
+*.md
+docs/
+scripts/
+sql/
+nginx/
+public/
+compose.yaml
+**/Dockerfile
+.dockerignore

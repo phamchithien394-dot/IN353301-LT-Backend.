@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduHub mini</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; color: #1a1a1a; }
+    h1 { color: #006CB4; margin-bottom: 4px; }
+    button { background: #006CB4; color: #fff; border: 0; padding: 8px 16px; border-radius: 4px; cursor: pointer; }
+    pre { background: #f4f6f8; border: 1px solid #d0d7de; padding: 12px; overflow-x: auto; }
+    .muted { color: #555; }
+  </style>
+</head>
+<body>
+  <h1>EduHub mini</h1>
+  <p class="muted">Trang tĩnh do Nginx phục vụ. Nút bên dưới gọi API qua cùng cổng 8080 (đường dẫn <code>/api/</code>).</p>
+  <p><button id="load">Xem đăng ký của khoá học 1</button></p>
+  <p>Bản API trả lời: <b id="instance">chưa gọi</b></p>
+  <pre id="out">[]</pre>
+  <script>
+    // Same origin as the page (Nginx forwards /api/ to the API), so no CORS is needed.
+    document.getElementById('load').addEventListener('click', async () => {
+      const res = await fetch('/api/v1/courses/1/registrations');
+      document.getElementById('instance').textContent = res.headers.get('X-Instance') ?? '(không có header)';
+      document.getElementById('out').textContent = JSON.stringify(await res.json(), null, 2);
+    });
+  </script>
+</body>
+</html>
