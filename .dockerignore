@@ -1,0 +1,17 @@
+**/bin/
+**/obj/
+logs/
+src/EduHub.Api/logs/
+TestResults/
+coverage/
+tests/
+postman/
+scripts/
+.git/
+.github/
+.vs/
+.idea/
+.env
+.env.*
+*.md
+docker-compose*.yml
