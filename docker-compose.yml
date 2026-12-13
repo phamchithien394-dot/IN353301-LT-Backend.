@@ -1,0 +1,21 @@
+# PostgreSQL for students who do not have one installed.
+# Usage: docker compose up -d   (data lives in the named volume eduhub_bt02_data)
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: eduhub_bt02
+    ports:
+      - "5432:5432"
+    volumes:
+      - eduhub_bt02_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d eduhub_bt02"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  eduhub_bt02_data:
